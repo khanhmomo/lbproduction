@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { ObjectId } from 'mongodb';
 import { getDb } from '../../../lib/mongodb';
+import { trimStringEnds } from '../../../lib/format';
 
 function toClient(p) {
-  return {
+  return trimStringEnds({
     id: p._id.toString(),
     title: p.title,
     category: p.category,
@@ -16,7 +17,7 @@ function toClient(p) {
     videos: p.videos || [],
     driveFolder: p.driveFolder,
     createdAt: p.createdAt,
-  };
+  });
 }
 
 export async function GET() {
@@ -35,7 +36,7 @@ export async function GET() {
 
 export async function POST(request) {
   try {
-    const body = await request.json();
+    const body = trimStringEnds(await request.json());
     const db = await getDb();
 
     const doc = {
@@ -69,7 +70,7 @@ export async function PUT(request) {
       return NextResponse.json({ error: 'Missing id' }, { status: 400 });
     }
 
-    const body = await request.json();
+    const body = trimStringEnds(await request.json());
     const db = await getDb();
 
     const update = {

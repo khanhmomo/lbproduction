@@ -30,10 +30,10 @@ export default function Footer() {
             </p>
             {/* TODO: thay bằng email thật của LBProduction */}
             <a
-              href="mailto:hello@lbproduction.vn"
+              href="mailto:lbteamproduction@gmail.com"
               className="group inline-flex items-center gap-2 mt-6 text-gold-400 font-semibold hover:text-gold-300 transition"
             >
-              hello@lbproduction.vn
+              lbteamproduction@gmail.com
               <span className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition">
                 ↗
               </span>

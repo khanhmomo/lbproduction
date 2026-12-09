@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { ObjectId } from 'mongodb';
 import { getDb } from '../../../../lib/mongodb';
+import { trimStringEnds } from '../../../../lib/format';
 
 export async function GET(request, { params }) {
   try {
@@ -13,7 +14,7 @@ export async function GET(request, { params }) {
       return NextResponse.json({ error: 'Không tìm thấy dự án' }, { status: 404 });
     }
 
-    return NextResponse.json({
+    return NextResponse.json(trimStringEnds({
       id: p._id.toString(),
       title: p.title,
       category: p.category,
@@ -26,7 +27,7 @@ export async function GET(request, { params }) {
       videos: p.videos || [],
       driveFolder: p.driveFolder,
       createdAt: p.createdAt,
-    });
+    }));
   } catch (e) {
     return NextResponse.json({ error: e.message }, { status: 500 });
   }

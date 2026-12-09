@@ -342,9 +342,7 @@ export default function Home() {
             {/* Stats */}
             <div className="mt-12 grid grid-cols-3 gap-6 max-w-md">
               {[
-                { n: '2024', l: 'Thành lập' },
-                { n: '3', l: 'Phòng ban' },
-                { n: '4K', l: 'Chuẩn hình ảnh' },
+                { n: '2016', l: 'Thành lập' },
               ].map((s) => (
                 <div key={s.l}>
                   <p className="text-3xl md:text-4xl font-black text-gradient-gold">
